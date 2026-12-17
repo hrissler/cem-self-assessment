@@ -24,6 +24,13 @@ a{color:var(--blue)}
 textarea,input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .small{font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:700px){
+ body{font-size:18px}
+ .small,.lv,.pr,.pr .nm,.ticks,.tag,.chip,.dom b,.lv h4,.sub .code,footer p{font-size:16px!important}
+ .card .small{font-size:16px!important}
+ .lv{line-height:1.5}
+ .scale button{min-width:56px;font-size:17px}
+}
 @media print{.noprint{display:none!important}body{font-size:12pt}.band{padding:8px 0}}
 </style>
 </head>
@@ -384,7 +391,7 @@ function plan(){
 
   <div class="share noprint">
    <h2>Share your results with the AED team</h2>
-   <p style="max-width:75ch;margin:0">Sharing is optional, and if you choose to share, your ratings and priorities will help us evaluate this pilot and decide which recordings to produce next. Copy your summary below and paste it into the short form, which also explains how your responses will be used.</p>
+   <p style="max-width:75ch;margin:0">Sharing is optional, and if you choose to share, your ratings and priorities will help us evaluate this pilot and decide which recordings to produce next. Copy your summary below and keep it open while you complete the short form, which asks you to sign in with your KUMC credentials and explains how your responses will be used. Nothing you enter on this page is sent anywhere or stored outside your own browser, so if you would like to keep a copy of your plan, use <b>Print or save as PDF</b> at the top of this page.</p>
    <div class="acts"><button class="pri" type="button" id="copy">Copy my summary</button>
     ${FORM_URL?`<a href="${esc(FORM_URL)}" target="_blank" rel="noopener">Open the AED feedback form</a>`:`<span>The form link will be added here.</span>`}
     <span id="copied" role="status"></span></div>

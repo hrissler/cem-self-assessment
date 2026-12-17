@@ -110,7 +110,7 @@ footer p{margin:0;max-width:90ch}
 </style>
 <footer class="band">
   <div class="wrap">
-    <p class="small">Milestone language is reproduced from the Clinician Educator Milestones, Version 1.1 (August 2022), © 2022 ACGME, ACCME, AAMC, and AACOM. The copyright owners grant third parties the right to use the Clinician Educator Milestones on a non-exclusive basis for educational purposes. The milestones are designed for formative, developmental self-assessment and are not an evaluation of your performance. Faculty development offerings are from the Academic Excellence and Development program, KU School of Medicine.</p>
+    <p class="small">Milestone language is reproduced from the Clinician Educator Milestones, Version 1.1 (August 2022), © 2022 ACGME, ACCME, AAMC, and AACOM. The copyright owners grant third parties the right to use the Clinician Educator Milestones on a non-exclusive basis for educational purposes. The milestones are designed for formative, developmental self-assessment and are not an evaluation of your performance. Offered by the Faculty Development team, University of Kansas School of Medicine.</p>
   </div>
 </footer>
 
@@ -300,7 +300,7 @@ function intro(){
   <div class="how">
     <div><b>Read and place yourself</b>For each subcompetency, read across the five levels and choose the one that best describes you right now. Choosing a level means you substantially demonstrate that level and the ones below it, and if you are partway into the next level you can choose a point between two levels.</div>
     <div><b>Flag your priorities</b>As you go, mark any subcompetency you would like to grow in over the next six months, and add a short note if something comes to mind. Aim to finish with two or three priorities, since a focused plan is easier to act on.</div>
-    <div><b>Leave with a plan</b>At the end, you will see your profile, the strengths you can build on, and a development plan that links each priority to existing AED sessions or new 20-minute recordings, along with space to set a goal and a first step.</div>
+    <div><b>Leave with a plan</b>At the end, you will see your profile, the strengths you can build on, and a development plan that links each priority to existing faculty development sessions or new 20-minute recordings, along with space to set a goal and a first step.</div>
   </div>
   <div class="next noprint"><span class="small">Your answers stay in this browser until you choose to share them.</span><button class="pri" type="button" data-go="UP">Begin with the Universal Pillars</button></div>
   </section>`;
@@ -328,7 +328,7 @@ function sub(s){
 }
 function res(id){
   const o=OFFERINGS[id]||OTHER[id];if(!o)return "";
-  return `<li><b>${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</b> <span class="small">${esc(o.format)}${o.note?" · "+esc(o.note):""}${o.link?"":" · Ask the AED team for access"}</span></li>`;
+  return `<li><b>${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</b> <span class="small">${esc(o.format)}${o.note?" · "+esc(o.note):""}${o.link?"":" · Ask the Faculty Development team for access"}</span></li>`;
 }
 function plan(){
   const rated=SUBS.filter(s=>S.r[s.c]!==undefined);
@@ -390,10 +390,10 @@ function plan(){
    </div>`}).join("")}</div>
 
   <div class="share noprint">
-   <h2>Share your results with the AED team</h2>
+   <h2>Share your results with the Faculty Development team</h2>
    <p style="max-width:75ch;margin:0">Sharing is optional, and if you choose to share, your ratings and priorities will help us evaluate this pilot and decide which recordings to produce next. Copy your summary below and keep it open while you complete the short form, which asks you to sign in with your KUMC credentials and explains how your responses will be used. Nothing you enter on this page is sent anywhere or stored outside your own browser, so if you would like to keep a copy of your plan, use <b>Print or save as PDF</b> at the top of this page.</p>
    <div class="acts"><button class="pri" type="button" id="copy">Copy my summary</button>
-    ${FORM_URL?`<a href="${esc(FORM_URL)}" target="_blank" rel="noopener">Open the AED feedback form</a>`:`<span>The form link will be added here.</span>`}
+    ${FORM_URL?`<a href="${esc(FORM_URL)}" target="_blank" rel="noopener">Open the feedback form</a>`:`<span>The form link will be added here.</span>`}
     <span id="copied" role="status"></span></div>
    <div class="acts"><button type="button" id="reset">Start over</button></div>
   </div>

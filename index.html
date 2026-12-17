@@ -299,7 +299,7 @@ function intro(){
   </div>
   <div class="how">
     <div><b>Read and place yourself</b>For each subcompetency, read across the five levels and choose the one that best describes you right now. Choosing a level means you substantially demonstrate that level and the ones below it, and if you are partway into the next level you can choose a point between two levels.</div>
-    <div><b>Flag your priorities</b>As you go, mark any subcompetency you would like to grow in over the next six months, and add a short note if something comes to mind. Aim to finish with two or three priorities, since a focused plan is easier to act on.</div>
+    <div><b>Flag your priorities</b>As you go, mark any subcompetency you would like to grow in, and add a short note if something comes to mind. Aim to finish with two or three priorities, since a focused plan is easier to act on.</div>
     <div><b>Leave with a plan</b>At the end, you will see your profile, the strengths you can build on, and a development plan that links each priority to existing faculty development sessions or new 20-minute recordings, along with space to set a goal and a first step.</div>
   </div>
   <div class="next noprint"><span class="small">Your answers stay in this browser until you choose to share them.</span><button class="pri" type="button" data-go="UP">Begin with the Universal Pillars</button></div>
@@ -376,14 +376,14 @@ function plan(){
 
   <h2 style="font-size:clamp(22px,2.6vw,30px);margin:28px 0 8px">Your development plan</h2>
   ${pri.length===0?`<p class="warn">You have not flagged any growth priorities yet. Return to any section and check <b>Growth priority for me</b> on the two or three subcompetencies that matter most to you right now, and your plan will appear here.</p>`:""}
-  ${pri.length>3?`<p class="warn">You flagged ${pri.length} priorities. A plan with two or three is usually easier to act on, so you may want to choose the ones that feel most important for the next six months, although you are welcome to keep them all.</p>`:""}
+  ${pri.length>3?`<p class="warn">You flagged ${pri.length} priorities. A plan with two or three is usually easier to act on, so you may want to choose the ones that feel most important right now, although you are welcome to keep them all.</p>`:""}
   <div class="cards">${pri.map(s=>{const v=S.r[s.c];const rec=RECORDINGS[s.c];return `<div class="card">
     <span class="tag">${s.c} · ${v===undefined?"not rated":lab(v)}</span>
     <h3>${esc(s.t)}</h3>
     ${v!==undefined&&v<5?`<p class="small" style="margin:0 0 8px">Next level to grow toward (Level ${Math.floor(v)+1}): ${esc(s.L[Math.floor(v)].join("; "))}.</p>`:""}
     ${rec?`<div class="rec"><b>${rec.link?`<a href="${esc(rec.link)}" target="_blank" rel="noopener">${esc(rec.name)}</a>`:esc(rec.name)}</b><br><span class="small">New 20-minute recorded session${rec.link?"":" · Coming soon"}</span></div>`:""}
     ${s.off.length?`<b>Faculty development that addresses this</b><ul>${s.off.map(res).join("")}</ul>`:""}
-    <label for="goal-${s.c}">My goal for the next six months</label>
+    <label for="goal-${s.c}">My goal</label>
     <textarea id="goal-${s.c}" data-goal="${s.c}" data-f="goal" rows="2">${esc(S.g[s.c]?.goal||"")}</textarea>
     <label for="step-${s.c}">My first step, and when I will take it</label>
     <input type="text" id="step-${s.c}" data-goal="${s.c}" data-f="step" value="${esc(S.g[s.c]?.step||"")}">

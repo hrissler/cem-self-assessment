@@ -432,7 +432,7 @@ function render(){
 /* ---------- Events ---------- */
 document.addEventListener("click",e=>{
   const go=e.target.closest("[data-go]");
-  if(go){S.step=go.dataset.go;save();render();window.scrollTo({top:document.querySelector("nav.steps").offsetTop});return}
+  if(go){S.step=go.dataset.go;save();render();const m=document.querySelector("main"),n=document.querySelector("nav.steps");window.scrollTo({top:Math.max(0,m.getBoundingClientRect().top+window.scrollY-n.offsetHeight),behavior:"instant"});return}
   const r=e.target.closest("[data-rate]");
   if(r){const c=r.dataset.rate,v=Number(r.dataset.v);S.r[c]=v;save();
     const box=document.getElementById("s-"+c);const s=SUBS.find(x=>x.c===c);

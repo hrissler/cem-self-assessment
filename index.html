@@ -6,7 +6,7 @@
 <title>Clinician Educator Milestones self-assessment</title>
 <meta name="claude:search" content="An interactive self-assessment for faculty on the 19 Clinician Educator Milestones subcompetencies. Faculty read each milestone's level descriptions, place themselves from Level 1 to Level 5, flag growth priorities, and receive a personal development plan linking each priority to faculty development offerings and short recorded sessions. Works like a guided worksheet with a progress bar, results profile, and copyable summary.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1520);--ink:light-dark(#17202b,#e9eef5);--mute:light-dark(#55606e,#a6b1bf);--blue:light-dark(#0051ba,#6fa8ff);--field:light-dark(#003459,#0b2540);--crimson:light-dark(#e8000d,#ff5a63);--crimsontext:light-dark(#b0000a,#ff8a90);--onfield:#ffffff;--tint:light-dark(#eaf1fb,#172338);--line:light-dark(#cfd9e6,#2b3a50);--red:light-dark(#e8000d,#ff6b72);--card:light-dark(#ffffff,#141d2b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1520);--ink:light-dark(#17202b,#e9eef5);--mute:light-dark(#55606e,#a6b1bf);--blue:light-dark(#0051ba,#6fa8ff);--field:light-dark(#003459,#0b2540);--gold:#ffc82d;--crimson:light-dark(#e8000d,#ff5a63);--crimsontext:light-dark(#b0000a,#ff8a90);--onfield:#ffffff;--tint:light-dark(#eaf1fb,#172338);--line:light-dark(#cfd9e6,#2b3a50);--red:light-dark(#e8000d,#ff6b72);--card:light-dark(#ffffff,#141d2b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -45,7 +45,7 @@ header p{max-width:62ch;margin:14px 0 0;opacity:.95}
     <div>
       <h1>Your Clinician Educator Milestones self-assessment</h1>
       <p>In this self-assessment, you will have the opportunity to reflect on where you are as a clinician educator across the 19 subcompetencies of the Clinician Educator Milestones, choose the two or three areas that matter most for your growth right now, and leave with a personal development plan that connects each of those areas to faculty development you can start on right away.</p>
-      <p class="small" style="color:#dbe7fb">Plan on about 25 to 30 minutes. Your answers are saved in this browser as you go, so you can step away and come back.</p>
+      <p class="small" style="color:var(--gold);font-weight:700">Plan on about 25 to 30 minutes. Your answers are saved in this browser as you go, so you can step away and come back.</p>
     </div>
   </div>
 </header>
@@ -365,6 +365,7 @@ function plan(){
    .share button{border-color:#fff;color:#fff;background:transparent}.share button.pri{background:#fff;color:#0051ba}
    .share a{color:#fff;font-weight:700}.share a.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:#fff;color:#0051ba;text-decoration:none}
    .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+   .strong{background:var(--gold);color:#17202b;border-radius:16px;padding:22px;margin:8px 0 28px}.strong h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:8px;color:#003459}.strong p{max-width:75ch;margin:0}
    .warn{border-left:4px solid var(--red);padding:8px 14px;background:var(--tint);border-radius:0 8px 8px 0;margin-bottom:18px}
    @media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr)}}
   </style>
@@ -376,8 +377,8 @@ function plan(){
    ${DOMAINS.map(d=>`<div><h3>${esc(d.name)}</h3>${SUBS.filter(s=>s.d===d.id).map(s=>{const v=S.r[s.c];return `<div class="pr${S.p[s.c]?" p":""}"><b>${s.c}</b><div class="t" aria-hidden="true"><i style="width:${v===undefined?0:v/5*100}%"></i></div><span class="small">${v===undefined?"Not rated":short(v)}</span><span class="nm">${esc(s.t)}</span></div>`}).join("")}</div>`).join("")}
   </div>
 
-  ${strengths.length?`<h2 style="font-size:clamp(22px,2.6vw,30px);margin-bottom:8px">Strengths you can build on</h2>
-  <p style="max-width:75ch">You placed yourself at Level 4 or above in ${strengths.map(s=>`<b>${esc(s.t)}</b>`).join(", ")}. Level 5 in most subcompetencies involves coaching, guiding, or mentoring others, so these are areas where you might consider sharing your expertise, whether by mentoring a colleague, co-facilitating a session, or recording one of the 20-minute sessions yourself.</p>`:""}
+  ${strengths.length?`<div class="strong"><h2>Strengths you can build on</h2>
+  <p>You placed yourself at Level 4 or above in ${strengths.map(s=>`<b>${esc(s.t)}</b>`).join(", ")}. Level 5 in most subcompetencies involves coaching, guiding, or mentoring others, so these are areas where you might consider sharing your expertise, whether by mentoring a colleague, co-facilitating a session, or recording one of the 20-minute sessions yourself.</p></div>`:""}
 
   <h2 style="font-size:clamp(22px,2.6vw,30px);margin:28px 0 8px">Your development plan</h2>
   ${pri.length===0?`<p class="warn">You have not flagged any growth priorities yet. Return to any section and check <b>Growth priority for me</b> on the two or three subcompetencies that matter most to you right now, and your plan will appear here.</p>`:""}

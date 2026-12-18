@@ -117,7 +117,16 @@ footer p{margin:0;max-width:90ch}
 <script>
 {
 /* ---------- Configuration: edit these to update the tool ---------- */
-const FORM_URL = "https://forms.cloud.microsoft/r/Na1BDegu8w"; // Paste the Microsoft Forms link here once the QI form is ready.
+const FORM_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PhAqUetB_0K-KEo0FzsYA5Y7-0Qpqe9KqMmSrtZWYN9UNEYwUENZWVA1TjFLWFM3RTVCWFIwUU9DUi4u";
+// Microsoft Forms question ids, taken from the form's pre-filled link. The button fills in these answers.
+const FORM_IDS = {
+  UP1:"r9b9e546695d14bda9c2aded26baac482",UP2:"r87b3a20d96654729931bb5aa3635f94c",UP3:"re415ddc9954647e98db2e5959d9eca97",UP4:"r1bdc2ce9bf7c4ec5bb4f8f12919add87",
+  ETP1:"rd2c5be5add1d40538e7fd248b0313125",ETP2:"r0e61ca7f03ec4b2a864a1b3a923115ea",ETP3:"r469fe3f0a7db4d5188ce01184fc66972",ETP4:"rc8690553282e49359708b4892034b1ff",
+  ETP5:"rb3f40a887ef94f79aa09eac6acb3e54c",ETP6:"r844ca3ac3bdd494d9565b28015ad27d8",ETP7:"re29615dc6e5547fc84e492b618404b28",ETP8:"r287d1583671b4d93b9c15583552b263d",
+  ETP9:"rce659290eca642ae8c94e2ac7262c9a6",ETP10:"rc5af4318102c440eb5640b2c953b6f84",ETP11:"r4da8c3d44f2749978ae40afcad5e510d",WB1:"reeecc27f3aeb4fbb9606283f57c68230",
+  ADM1:"r91e79dbb20ab4556bba9ef66d48dfd8c",ADM2:"r453b6c3031f849fd85e5cfea2ed6eda6",ADM3:"rc4732f3c97cb478f9fb72540ff2b8a3a",
+  PRIORITIES:"r9b5def48544b431ca92296cd6bf4dff8"
+};
 
 // Existing offerings from the crosswalk. Add a link once a recording is available; leave link blank otherwise.
 const OFFERINGS = {
@@ -358,7 +367,7 @@ function plan(){
    .share{background:var(--field);color:var(--onfield);border-radius:16px;padding:22px;margin-top:36px}
    .share h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:8px}
    .share button{border-color:#fff;color:#fff;background:transparent}.share button.pri{background:#fff;color:#0051ba}
-   .share a{color:#fff;font-weight:700}
+   .share a{color:#fff;font-weight:700}.share a.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:#fff;color:#0051ba;text-decoration:none}
    .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
    .warn{border-left:4px solid var(--red);padding:8px 14px;background:var(--tint);border-radius:0 8px 8px 0;margin-bottom:18px}
    @media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr)}}
@@ -391,13 +400,21 @@ function plan(){
 
   <div class="share noprint">
    <h2>Share your results with the Faculty Development team</h2>
-   <p style="max-width:75ch;margin:0">Sharing is optional, and if you choose to share, your ratings and priorities will help us evaluate this pilot and decide which recordings to produce next. Copy your summary below and keep it open while you complete the short form, which asks you to sign in with your KUMC credentials and explains how your responses will be used. Nothing you enter on this page is sent anywhere or stored outside your own browser, so if you would like to keep a copy of your plan, use <b>Print or save as PDF</b> at the top of this page.</p>
-   <div class="acts"><button class="pri" type="button" id="copy">Copy my summary</button>
-    ${FORM_URL?`<a href="${esc(FORM_URL)}" target="_blank" rel="noopener">Open the feedback form</a>`:`<span>The form link will be added here.</span>`}
+   <p style="max-width:75ch;margin:0">Sharing is optional, and if you choose to share, your ratings and priorities will help us evaluate this pilot and decide which recordings to produce next. When you open the short form, which asks you to sign in with your KUMC credentials and explains how your responses will be used, your ratings and priorities will already be filled in, so you will only need to check them, answer a few questions about your experience, and submit. Nothing leaves this page unless you open the form and choose to submit it, and if you would like to keep a copy of your plan, use <b>Print or save as PDF</b> at the top of this page.</p>
+   <div class="acts">${FORM_URL?`<a class="btnlink" href="${esc(formLink())}" target="_blank" rel="noopener">Open the feedback form</a>`:`<span>The form link will be added here.</span>`}
+    <button type="button" id="copy">Copy my summary</button>
     <span id="copied" role="status"></span></div>
    <div class="acts"><button type="button" id="reset">Start over</button></div>
   </div>
   </section>`;
+}
+function formLink(){
+  const enc=v=>encodeURIComponent(JSON.stringify(v));
+  let u=FORM_URL;
+  SUBS.forEach(s=>{const v=S.r[s.c];if(v!==undefined&&FORM_IDS[s.c])u+="&"+FORM_IDS[s.c]+"="+enc(lab(v))});
+  const pri=SUBS.filter(s=>S.p[s.c]).map(s=>s.c+" "+s.t);
+  if(FORM_IDS.PRIORITIES)u+="&"+FORM_IDS.PRIORITIES+"="+enc(JSON.stringify(pri.length?pri:["I did not flag any priorities"]));
+  return u;
 }
 function summary(){
   const L=["Clinician Educator Milestones self-assessment summary",""];

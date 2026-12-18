@@ -130,14 +130,14 @@ const FORM_IDS = {
 
 // Existing offerings from the crosswalk. Add a link once a recording is available; leave link blank otherwise.
 const OFFERINGS = {
-  O1:{name:"AEDP Meet-Up Q4",format:"Recorded session",note:"Focus on reflection",link:""},
+  O1:{name:"AEDP Meet-Up Q4",format:"Live virtual session",note:"Focus on reflection",link:"",live:true},
   O2:{name:"ACT Session 1",format:"ACT certificate program",note:"Learning environment. Available when you enroll in an ACT cohort.",link:""},
   O3:{name:"AEDP Core Workshop",format:"Certificate program",note:"Feedback, assessment, scholarship of teaching and learning, curriculum development",link:""},
   O4:{name:"LEAP Session 4",format:"LEAP program",note:"Mentorship, advising, teaching, coaching. Available when you join a LEAP cohort.",link:""},
   O5:{name:"Wellbeing and Strengths",format:"Recorded session",note:"Leveraging strengths to promote wellbeing",link:""},
   O6:{name:"Active Learning",format:"Recorded session",note:"Active learning across modalities",link:""},
   O7:{name:"Adaptive Leadership",format:"Recorded session",note:"Adaptive leadership",link:""},
-  O8:{name:"Mentorship Meet-Ups",format:"Mentorship program",note:"",link:""},
+  O8:{name:"Mentorship Meet-Ups",format:"Live virtual session",note:"Part of the mentorship program",link:"",live:true},
   O9:{name:"6 Steps to Curriculum Development",format:"Recorded session",note:"Summary of Kern's approach",link:""},
   O10:{name:"Establishing a Culture of Care for Managing and Working in Teams",format:"Recorded session",note:"",link:""}
 };
@@ -337,7 +337,7 @@ function sub(s){
 }
 function res(id){
   const o=OFFERINGS[id]||OTHER[id];if(!o)return "";
-  return `<li><b>${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</b> <span class="small">${esc(o.format)}${o.note?" · "+esc(o.note):""}${o.link?"":" · Ask the Faculty Development team for access"}</span></li>`;
+  return `<li><b>${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.name)}</a>`:esc(o.name)}</b> <span class="small">${esc(o.format)}${o.note?" · "+esc(o.note):""}${o.link?"":o.live?" · Not recorded, so watch for the next session announcement":" · Ask the Faculty Development team for access"}</span></li>`;
 }
 function plan(){
   const rated=SUBS.filter(s=>S.r[s.c]!==undefined);
